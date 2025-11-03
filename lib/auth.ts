@@ -4,7 +4,7 @@ import { prisma } from "./prisma";
 
 export const auth = betterAuth({
   database: prismaAdapter(prisma, {
-    provider: "sqlite", // Changed to SQLite for quick setup
+    provider: "postgresql",
   }),
   emailAndPassword: {
     enabled: true,
@@ -18,4 +18,3 @@ export const auth = betterAuth({
 });
 
 export type Session = typeof auth.$Infer.Session;
-

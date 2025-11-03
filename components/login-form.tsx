@@ -27,13 +27,14 @@ export function LoginForm() {
           email,
           password,
         });
+
       } else {
         result = await authClient.signUp.email({
           email,
           password,
+          name: email.split('@')[0], // Use email prefix as name
         });
       }
-
       if (result.error) {
         throw new Error(result.error.message || "Authentication failed");
       }
@@ -51,7 +52,7 @@ export function LoginForm() {
         errorMsg.includes("database") || 
         errorMsg.includes("connection") || 
         errorMsg.includes("P1001") ||
-        errorMsg.includes("Can't reach database") ||
+        errorMsg.includes("Can&apos;t reach database") ||
         err.error?.message?.includes("database") ||
         err.error?.code === "P1001"
       ) {
@@ -60,7 +61,7 @@ export function LoginForm() {
         errorMsg = "Authentication endpoint not available. Please check server logs.";
       } else if (!errorMsg || errorMsg === "Authentication failed") {
         // Generic error - likely database issue
-        errorMsg = "Authentication failed. This is likely due to database not being set up. Please configure PostgreSQL and run 'npx prisma db push'.";
+        errorMsg = "Authentication failed. This is likely due to database not being set up. Please configure PostgreSQL and run &apos;npx prisma db push&apos;.";
       }
       
       setError(errorMsg);
@@ -176,7 +177,7 @@ export function LoginForm() {
             >
               {isLogin ? (
                 <>
-                  Don't have an account? <span className="font-semibold">Sign up</span>
+                  Don&apos;t have an account? <span className="font-semibold">Sign up</span>
                 </>
               ) : (
                 <>

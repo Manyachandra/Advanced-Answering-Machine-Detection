@@ -48,7 +48,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     setMounted(true);
-    // Sync with what's actually in the DOM (from inline script)
+    // Sync with what&apos;s actually in the DOM (from inline script)
     const root = document.documentElement;
     const isDark = root.classList.contains("dark");
     const currentTheme = isDark ? "dark" : "light";
