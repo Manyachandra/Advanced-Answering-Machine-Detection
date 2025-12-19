@@ -1,0 +1,8 @@
+node_modules
+.next
+.env
+.env.local
+prisma/dev.db
+python-service.log
+*.log
+.DS_Store
