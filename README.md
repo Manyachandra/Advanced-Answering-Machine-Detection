@@ -51,8 +51,8 @@ A comprehensive Next.js application that dials outbound calls via Twilio, detect
 ### 1. Clone and Install
 
 ```bash
-git clone <repository-url>
-cd Asignment
+git clone https://github.com/Manyachandra/Advanced-Answering-Machine-Detection.git
+cd Advanced-Answering-Machine-Detection
 npm install
 ```
 
